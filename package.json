@@ -1,7 +1,7 @@
 {
   "name": "@pepwiki/cf-worker-utils",
   "version": "0.1.0",
-  "description": "Cloudflare Workers utilities — SWR cache, circuit breaker, rate limiter, security headers, and structured logging",
+  "description": "Cloudflare Workers utilities \u2014 SWR cache, circuit breaker, rate limiter, security headers, and structured logging",
   "type": "module",
   "main": "dist/index.js",
   "types": "dist/index.d.ts",
@@ -11,7 +11,8 @@
   "scripts": {
     "build": "tsc",
     "lint": "eslint src/",
-    "test": "vitest run"
+    "test": "vitest run",
+    "prepare": "tsc"
   },
   "keywords": [
     "cloudflare",
