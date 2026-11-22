@@ -4,15 +4,15 @@ export interface SWROptions {
     /** Time after TTL before entry is considered stale, in milliseconds. */
     staleWhileRevalidate?: number;
 }
-export declare class SWRCache {
+export declare class SWRCache<T = unknown> {
     private store;
     private options;
     constructor(options: SWROptions);
-    get<T = unknown>(key: string): {
+    get(key: string): {
         value: T;
         stale: boolean;
     } | undefined;
-    set<T = unknown>(key: string, value: T): void;
+    set(key: string, value: T): void;
     has(key: string): boolean;
     delete(key: string): void;
     clear(): void;

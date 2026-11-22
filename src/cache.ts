@@ -11,7 +11,7 @@ export interface SWROptions {
   staleWhileRevalidate?: number;
 }
 
-export class SWRCache {
+export class SWRCache<T = unknown> {
   private store = new Map<string, CacheEntry<unknown>>();
   private options: Required<SWROptions>;
 
@@ -22,7 +22,7 @@ export class SWRCache {
     };
   }
 
-  get<T = unknown>(key: string): { value: T; stale: boolean } | undefined {
+  get(key: string): { value: T; stale: boolean } | undefined {
     const entry = this.store.get(key) as CacheEntry<T> | undefined;
     if (!entry) return undefined;
 
@@ -40,7 +40,7 @@ export class SWRCache {
     return { value: entry.value, stale: false };
   }
 
-  set<T = unknown>(key: string, value: T): void {
+  set(key: string, value: T): void {
     const now = Date.now();
     this.store.set(key, {
       value,
