@@ -1,4 +1,4 @@
-import { securityHeaders, mergeWithSecurityHeaders } from "./security-headers.js";
+import { mergeWithSecurityHeaders } from "./security-headers.js";
 
 export interface JsonResponseOptions {
   status?: number;
